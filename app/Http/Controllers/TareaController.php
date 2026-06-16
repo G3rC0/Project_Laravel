@@ -8,17 +8,44 @@ use Illuminate\Support\Facades\DB;
 
 class TareaController extends Controller
 {
+    public function index()
+    {
+        $tareas = Tarea::with(['proyecto','estado'])->get();
+        return view('tareas.index', compact('tareas'));
+    }
+
     public function crear()
     {
         $proyectos = Proyecto::all();
         $estados   = EstadoProyecto::all();
-        return view('tareas.crear', compact('proyectos', 'estados'));
+        return view('tareas.crear', compact('proyectos','estados'));
     }
 
     public function guardar(Request $request)
     {
         Tarea::create($request->only(['proyecto_id','nombre','asignado_a','fecha_entrega','estado_id']));
-        return redirect('/consulta2');
+        return redirect('/tareas');
+    }
+
+    public function editar($id)
+    {
+        $tarea     = Tarea::findOrFail($id);
+        $proyectos = Proyecto::all();
+        $estados   = EstadoProyecto::all();
+        return view('tareas.editar', compact('tarea','proyectos','estados'));
+    }
+
+    public function actualizar(Request $request, $id)
+    {
+        $tarea = Tarea::findOrFail($id);
+        $tarea->update($request->only(['proyecto_id','nombre','asignado_a','fecha_entrega','estado_id']));
+        return redirect('/tareas');
+    }
+
+    public function eliminar($id)
+    {
+        Tarea::findOrFail($id)->delete();
+        return redirect('/tareas');
     }
 
     public function consulta2()
@@ -32,4 +59,4 @@ class TareaController extends Controller
         ");
         return view('consultas.consulta2', compact('resultados'));
     }
-}
+}   

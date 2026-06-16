@@ -45,6 +45,8 @@
                         </ul>
                     </li>
                     <li class="nav-item"><a class="nav-link" href="/">Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/tareas">Tareas</a></li>
                     <li class="nav-item"><a class="nav-link" href="/consulta1">Consulta Clientes</a></li>
                     <li class="nav-item"><a class="nav-link" href="/consulta2">Consulta Tareas</a></li>
                     <li class="nav-item ms-3">
