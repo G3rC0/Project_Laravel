@@ -27,7 +27,3 @@ Route::post('/crear_tarea',        [TareaController::class, 'guardar']);
 Route::get('/tareas/editar/{id}',  [TareaController::class, 'editar']);
 Route::post('/tareas/editar/{id}', [TareaController::class, 'actualizar']);
 Route::get('/tareas/eliminar/{id}',[TareaController::class, 'eliminar']);
-
-// Consultas
-Route::get('/consulta1',           [ProyectoController::class, 'consulta1']);
-Route::get('/consulta2',           [TareaController::class,    'consulta2']);
